@@ -1,0 +1,72 @@
+managed implementation in class zbp_i_it_asset_request819 unique;
+strict ( 2 );
+with draft;
+define behavior for ZI_IT_ASSET_REQUEST819 alias Request
+persistent table zit_asset_hdr819
+draft table zit_asset_hdr19d
+lock master
+total etag LastChangedAt
+authorization master ( instance )
+etag master LastChangedAt
+early numbering
+//etag master <field_name>
+{
+  create;
+  update(features : instance);
+  delete(features : instance);
+  association _Items { create(features : instance ); with draft; }
+  field(readonly) RequestId, RequesterId, RequestDate, Status;
+  field(mandatory) Description;
+  determination setInitialValues on modify {create; }
+  action (features : instance ) submitRequest result [1] $self;
+  draft action( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation Item~validateAssetType;
+    validation Item~validateQuantity;
+    validation Item~validateJustification;
+  }
+  mapping for zit_asset_hdr819 {
+    RequestId = request_id;
+    RequesterId = requester_id;
+    RequestDate = request_date;
+    Description = description;
+    Status = status;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+
+  }
+}
+
+define behavior for ZI_IT_ASSET_ITEM819 alias Item
+persistent table zit_asset_item19
+draft table zit_assetitem19d
+lock dependent by _Header
+authorization dependent by _Header
+etag dependent by _Header
+early numbering
+//etag master <field_name>
+{
+  update(features : instance);
+  delete(features : instance);
+  association _Header{with draft;}
+  field ( readonly ) RequestId, ItemId;
+  field ( mandatory ) AssetType, Quantity, Justification;
+  validation validateAssetType on save {field AssetType; create; update; }
+  validation validateQuantity on save {field Quantity; create; update; }
+  validation validateJustification on save { field Justification; create; update; }
+
+  mapping for zit_asset_item19 {
+    RequestId = request_id;
+    ItemId = item_id;
+    AssetType = asset_type;
+    Description = asset_description;
+    Quantity = quantity;
+    Justification = justification;
+  }
+}

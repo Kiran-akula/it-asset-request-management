@@ -1,0 +1,37 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Asset Item',
+    typeNamePlural: 'Asset Items',
+    title : { type: #STANDARD, value: 'ItemId' }
+  }
+}
+annotate view ZC_IT_ASSET_ITEM819
+  with
+{
+  @UI.facet: [{
+    id : 'ItemIdentification',
+    purpose : #STANDARD,
+    type : #IDENTIFICATION_REFERENCE,
+    label : 'Item Details',
+    position : 10
+  }
+  ]
+  @UI.lineItem: [
+  { position : 10, label : 'Item ID' }]
+  @UI.identification: [
+  { position : 10, label : 'Item ID' }]
+  ItemId;
+  @UI.lineItem: [{position : 20, label : 'Asset Type' }]
+  @UI.identification: [{position : 20, label : 'Asset Type' }]
+  AssetType;
+  @UI.lineItem: [{position : 30, label : 'Description' }]
+  @UI.identification: [{position : 30, label : 'Description' }]
+  Description;
+  @UI.lineItem: [{position : 40, label : 'Quantity' }]
+  @UI.identification: [{position : 40, label : 'Quantity' }]
+  Quantity;
+  @UI.lineItem: [{position : 50, label : 'Justification' }]
+  @UI.identification: [{position : 50, label : 'Justification' }]
+  Justification;
+}

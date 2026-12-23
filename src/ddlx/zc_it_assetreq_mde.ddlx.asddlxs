@@ -1,0 +1,60 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Asset Request',
+    typeNamePlural: 'Asset Requests',
+    title : { type: #STANDARD, value: 'RequestId' },
+    description : { value: 'Description' }
+  }
+}
+annotate view ZC_IT_ASSET_REQUEST819
+  with
+{
+  @UI.facet: [{
+    id : 'RequestHeaderFacet',
+    purpose : #STANDARD,
+    type : #COLLECTION,
+    label : 'General Information',
+    position : 10
+  },
+  {
+    id : 'BasicDataFacet',
+    purpose : #STANDARD,
+    type : #IDENTIFICATION_REFERENCE,
+    label : 'Request Details',
+    position : 10
+  },
+  {
+    id : 'ItemFacet',
+    purpose : #STANDARD,
+    type : #LINEITEM_REFERENCE,
+    label : 'Requested Assets',
+    position : 20,
+    targetElement : '_Items'
+  }
+  ]
+  @UI.lineItem: [
+  { position : 10, label : 'Request ID' },
+  { type : #FOR_ACTION, dataAction : 'submitRequest', label : 'Submit', position : 1 }
+  ]
+  @UI.identification: [
+  { position : 10, label : 'Request ID' },
+  { type : #FOR_ACTION, dataAction : 'submitRequest', label : 'Submit' }
+  ]
+  @UI.selectionField: [{ position : 10 }]
+  RequestId;
+  @UI.lineItem: [{position : 20, label : 'Description' }]
+  @UI.identification: [{position : 20, label : 'Description' }]
+  Description;
+  @UI.lineItem: [{position : 30, label : 'Requester' }]
+  @UI.identification: [{position : 30, label : 'Requester' }]
+  @UI.selectionField: [{position : 20 }]
+  RequesterId;
+  @UI.lineItem: [{position : 40, label : 'Request Date' }]
+  @UI.identification: [{position : 40, label : 'Request Date' }]
+  @UI.selectionField: [{position : 30 }]
+  RequestDate;
+
+// NOTE: Lines after line 56 (Status; annotation block and closing brace)
+// were cut off in the PDF screenshot and are omitted here.
+}

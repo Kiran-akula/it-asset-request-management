@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definiton that exposes the projection entities'
+define service ZUI_IT_ASSET_819 {
+  expose ZC_IT_ASSET_REQUEST819 as AssetRequest;
+  expose ZC_IT_ASSET_ITEM819    as AssetItem;
+  expose ZI_IT_ASSETTYPE_819    as AssetType;
+}
